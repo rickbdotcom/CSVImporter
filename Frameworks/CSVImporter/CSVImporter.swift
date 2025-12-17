@@ -188,7 +188,11 @@ public class CSVImporter<T> {
                     recordStructure = valuesInLine
                     structureClosure(valuesInLine)
                 } else {
-                    if let structuredValuesInLine = [String: String](keys: recordStructure!, values: valuesInLine) {
+                    if let structuredValuesInLine = [String: String](
+                        keys: recordStructure!,
+                        values: valuesInLine,
+                        truncate: true
+                    ) {
                         let newRecord = closure(structuredValuesInLine)
                         importedRecords.append(newRecord)
 
@@ -246,7 +250,11 @@ public class CSVImporter<T> {
                 recordStructure = valuesInLine
                 structureClosure(valuesInLine)
             } else {
-                if let structuredValuesInLine = [String: String](keys: recordStructure!, values: valuesInLine) {
+                if let structuredValuesInLine = [String: String](
+                    keys: recordStructure!,
+                    values: valuesInLine,
+                    truncate: true
+                ) {
                     let newRecord = closure(structuredValuesInLine)
                     importedRecords.append(newRecord)
                 } else {
@@ -391,5 +399,12 @@ public class CSVImporter<T> {
 extension String {
     var fullRange: NSRange {
         return NSRange(location: 0, length: self.utf16.count)
+    }
+}
+
+extension Dictionary {
+    public init?(keys: [Key], values: [Value], truncate: Bool) {
+        self.init()
+        for (index, key) in keys.enumerated().prefix(values.count) { self[key] = values[index] }
     }
 }
